@@ -1041,6 +1041,10 @@ module.exports = {
         __dirname,
         '../modules/bib-editor/frontend/js/extensions/bib-editor-extension.ts'
       ),
+      Path.resolve(
+        __dirname,
+        '../modules/wakatime/frontend/js/editor/wakatime-source-editor-extension.ts'
+      ),
     ],
     sourceEditorVisualExtensions: [],
     sourceEditorComponents: [],
@@ -1105,6 +1109,10 @@ module.exports = {
       Path.resolve(
         __dirname,
         '../modules/nextcloud-sync/frontend/js/components/nextcloud-sync-widget.tsx'
+      ),
+      Path.resolve(
+        __dirname,
+        '../modules/wakatime/frontend/js/components/wakatime-widget.tsx'
       ),
     ],
     referenceLinkingWidgets: [
@@ -1253,6 +1261,10 @@ module.exports = {
         __dirname,
         '../modules/zotero/frontend/js/components/zotero-integration-card.tsx'
       ),
+      Path.resolve(
+        __dirname,
+        '../modules/wakatime/frontend/js/components/wakatime-integration-card.tsx'
+      ),
     ],
     referenceSearchSetting: [],
     settingsModalEditorTabSections: [],
@@ -1281,6 +1293,7 @@ module.exports = {
     'launchpad',
     'server-ce-scripts',
     'sandboxed-compiles',
+    'user-activate',
     'symbol-palette',
     'reference-picker',
     'track-changes',
@@ -1300,6 +1313,7 @@ module.exports = {
     'zotero',
     'project-inspection',
     'bib-editor',
+    'wakatime',
   ],
   viewIncludes: {},
 
@@ -1327,6 +1341,15 @@ module.exports = {
   },
 
   enablePandocConversions: process.env.ENABLE_PANDOC_CONVERSIONS === 'true',
+
+  allowedImageNames: process.env.SANDBOXED_COMPILES === 'true'
+    ? parseTextExtensions(process.env.ALL_TEX_LIVE_DOCKER_IMAGES)
+        .map((imageName, index) => ({
+          imageName,
+          imageDesc: parseTextExtensions(process.env.ALL_TEX_LIVE_DOCKER_IMAGE_NAMES)[index]
+            || imageName.split(':')[1],
+        }))
+    : undefined,
 
   oauthProviders: {
     ...(process.env.EXTERNAL_AUTH && process.env.EXTERNAL_AUTH.includes('oidc') && {
@@ -1359,7 +1382,6 @@ module.exports = {
       'revert-project': 'enabled',
     } : {}),
   },
-
 }
 
 module.exports.mergeWith = function (overrides) {

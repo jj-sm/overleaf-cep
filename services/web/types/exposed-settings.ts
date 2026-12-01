@@ -58,6 +58,7 @@ export type ExposedSettings = {
   gitlabSyncEnabled: boolean
   nextcloudSyncEnabled: boolean
   zoteroEnabled: boolean
+  wakaTimeEnabled: boolean
   enablePandocConversions: boolean
   gitlabUrl: string
 }

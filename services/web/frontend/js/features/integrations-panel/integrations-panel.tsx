@@ -12,12 +12,13 @@ const enabledModules = [
   ...(exposedSettings.giteaSyncEnabled ? ['git-sync/gitea'] : []),
   ...(exposedSettings.nextcloudSyncEnabled ? ['nextcloud'] : []),
   ...(exposedSettings.zoteroEnabled ? ['zotero'] : []),
+  ...(exposedSettings.wakaTimeEnabled ? ['wakatime'] : []),
 ]
 
 const integrationPanelComponents = (importOverleafModules(
   'integrationPanelComponents'
 ) as { import: { default: ElementType }; path: string }[])
-  .filter(({ path }) =>  enabledModules.some(modulePath => path.includes(modulePath)))
+  .filter(({ path }) => enabledModules.some(modulePath => path.includes(modulePath)))
 
 export default function IntegrationsPanel() {
   const { t } = useTranslation()

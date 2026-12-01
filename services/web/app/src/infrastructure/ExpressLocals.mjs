@@ -435,6 +435,8 @@ export default async function (webRouter, privateApiRouter, publicApiRouter) {
       giteaBrand: Settings.giteaSync?.brand,
       nextcloudSyncEnabled: Boolean(Settings.nextcloudSync),
       zoteroEnabled: !!Settings.zotero?.clientKey && !!Settings.zotero?.clientSecret,
+      wakaTimeEnabled: Settings.wakatime?.enabled !== false,
+      wakaTimeDebugLogging: !!Settings.wakatime?.debugLogging,
       enablePandocConversions: Settings.enablePandocConversions,
       enableProjectInspection: !!Settings.projectInspection?.enable,
       mixpanelLabsToken:
