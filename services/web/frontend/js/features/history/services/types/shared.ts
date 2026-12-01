@@ -17,9 +17,12 @@ export interface Meta {
     | {
         kind:
           | 'dropbox'
+          | 'nextcloud'
           | 'upload'
           | 'git-bridge'
           | 'github'
+          | 'gitlab'
+          | 'gitea'
           | 'history-resync'
           | 'history-migration'
       }

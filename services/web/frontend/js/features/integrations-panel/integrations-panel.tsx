@@ -4,17 +4,21 @@ import { useTranslation } from 'react-i18next'
 import RailPanelHeader from '@/features/ide-react/components/rail/rail-panel-header'
 import getMeta from '../../utils/meta'
 
-const allIntegrationPanelComponents = importOverleafModules(
-  'integrationPanelComponents'
-) as { import: { default: ElementType }; path: string }[]
+const exposedSettings = getMeta('ol-ExposedSettings')
+const enabledModules = [
+  ...(getMeta('ol-gitBridgeEnabled') ? ['git-bridge'] : []),
+  ...(exposedSettings.githubSyncEnabled ? ['git-sync/github'] : []),
+  ...(exposedSettings.gitlabSyncEnabled ? ['git-sync/gitlab'] : []),
+  ...(exposedSettings.giteaSyncEnabled ? ['git-sync/gitea'] : []),
+  ...(exposedSettings.nextcloudSyncEnabled ? ['nextcloud'] : []),
+  ...(exposedSettings.zoteroEnabled ? ['zotero'] : []),
+  ...(exposedSettings.wakaTimeEnabled ? ['wakatime'] : []),
+]
 
-const integrationPanelComponents = allIntegrationPanelComponents.filter(
-  ({ path }) =>
-    (getMeta('ol-gitBridgeEnabled') || !path.includes('git-bridge')) &&
-    (getMeta('ol-ExposedSettings').githubSyncEnabled || !path.includes('github-sync')) &&
-    (getMeta('ol-ExposedSettings').zoteroEnabled || !path.includes('zotero')) &&
-    (getMeta('ol-ExposedSettings').wakaTimeEnabled || !path.includes('wakatime'))
-)
+const integrationPanelComponents = (importOverleafModules(
+  'integrationPanelComponents'
+) as { import: { default: ElementType }; path: string }[])
+  .filter(({ path }) => enabledModules.some(modulePath => path.includes(modulePath)))
 
 export default function IntegrationsPanel() {
   const { t } = useTranslation()

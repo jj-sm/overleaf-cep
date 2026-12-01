@@ -67,7 +67,7 @@ function WelcomeMessageCreateNewProjectDropdown({
     useFeatureFlag('import-markdown') &&
     getMeta('ol-ExposedSettings').enablePandocConversions
 
-  const { isOverleaf, githubSyncEnabled } = getMeta('ol-ExposedSettings')
+  const { isOverleaf, githubSyncEnabled, gitlabSyncEnabled, giteaSyncEnabled, giteaBrand } = getMeta('ol-ExposedSettings')
 
   const handleDropdownItemClick = useCallback(
     (
@@ -180,7 +180,41 @@ function WelcomeMessageCreateNewProjectDropdown({
               }
               tabIndex={-1}
             >
-              {t('import_from_github')}
+              {t('import_from_github', { provider: 'GitHub' })}
+            </OLDropdownItem>
+          </li>
+        )}
+        {(isOverleaf || gitlabSyncEnabled) && (
+          <li role="none">
+            <OLDropdownItem
+              as="button"
+              onClick={e =>
+                handleDropdownItemClick(
+                  e,
+                  'import_from_gitlab',
+                  'import-from-gitlab'
+                )
+              }
+              tabIndex={-1}
+            >
+              {t('import_from_github', { provider: 'GitLab' })}
+            </OLDropdownItem>
+          </li>
+        )}
+        {(isOverleaf || giteaSyncEnabled) && (
+          <li role="none">
+            <OLDropdownItem
+              as="button"
+              onClick={e =>
+                handleDropdownItemClick(
+                  e,
+                  'import_from_gitea',
+                  'import-from-gitea'
+                )
+              }
+              tabIndex={-1}
+            >
+              {t('import_from_github', { provider: (giteaBrand === 'forgejo' ? 'Forgejo' : 'Gitea') })}
             </OLDropdownItem>
           </li>
         )}

@@ -55,7 +55,10 @@ export type ExposedSettings = {
   templatesEnabled?: boolean
   linkedInInsightsPartnerId?: string
   githubSyncEnabled: boolean
+  gitlabSyncEnabled: boolean
+  nextcloudSyncEnabled: boolean
   zoteroEnabled: boolean
   wakaTimeEnabled: boolean
   enablePandocConversions: boolean
+  gitlabUrl: string
 }

@@ -236,6 +236,10 @@ module.exports = {
     realTime: {
       url: `http://${process.env.REALTIME_HOST || '127.0.0.1'}:3026`,
     },
+    nextcloudSync: {
+      url: process.env.NEXTCLOUD_SYNC_SERVICE_URL ||
+        `http://${process.env.NEXTCLOUD_SYNC_HOST || '127.0.0.1'}:${process.env.NEXTCLOUD_SYNC_PORT || 3067}`,
+    },
     linkedUrlProxy: {
       url: `http://${process.env.LINKED_URL_PROXY_HOST || '127.0.0.1'}:3066`,
     },
@@ -1035,6 +1039,10 @@ module.exports = {
     sourceEditorExtensions: [
       Path.resolve(
         __dirname,
+        '../modules/bib-editor/frontend/js/extensions/bib-editor-extension.ts'
+      ),
+      Path.resolve(
+        __dirname,
         '../modules/wakatime/frontend/js/editor/wakatime-source-editor-extension.ts'
       ),
     ],
@@ -1056,11 +1064,20 @@ module.exports = {
     sourceEditorToolbarButtonGroups: [],
     sourceEditorToolbarComponents: [],
     sourceEditorToolbarEndButtons: [],
-    rootContextProviders: [],
+    rootContextProviders: [
+      Path.resolve(
+        __dirname,
+        '../modules/nextcloud-sync/frontend/js/components/nextcloud-project-activity.tsx'
+      ),
+      Path.resolve(
+        __dirname,
+        '../modules/bib-editor/frontend/js/context/bib-editor-provider.tsx'
+      ),
+    ],
     mainEditorLayoutModals: [
       Path.resolve(
         __dirname,
-        '../modules/reference-picker/frontend/components/reference-picker-controller.tsx'
+        '../modules/reference-picker/frontend/js/components/reference-picker-controller.tsx'
       ),
       Path.resolve(
         __dirname,
@@ -1079,7 +1096,19 @@ module.exports = {
     integrationLinkingWidgets: [
       Path.resolve(
         __dirname,
-        '../modules/github-sync/frontend/js/components/github-sync-widget.tsx'
+        '../modules/git-sync/github/frontend/js/components/github-sync-widget.tsx'
+      ),
+      Path.resolve(
+        __dirname,
+        '../modules/git-sync/gitlab/frontend/js/components/gitlab-sync-widget.tsx'
+      ),
+      Path.resolve(
+        __dirname,
+        '../modules/git-sync/gitea/frontend/js/components/gitea-sync-widget.tsx'
+      ),
+      Path.resolve(
+        __dirname,
+        '../modules/nextcloud-sync/frontend/js/components/nextcloud-sync-widget.tsx'
       ),
       Path.resolve(
         __dirname,
@@ -1095,13 +1124,49 @@ module.exports = {
     importProjectFromGithubModalWrapper: [
       Path.resolve(
         __dirname,
-        '../modules/github-sync/frontend/js/components/import-from-github-modal-wrapper.tsx'
+        '../modules/git-sync/github/frontend/js/components/import-from-github-modal-wrapper.tsx'
       ),
     ],
     importProjectFromGithubMenu: [
       Path.resolve(
         __dirname,
-        '../modules/github-sync/frontend/js/components/import-from-github-menu.tsx'
+        '../modules/git-sync/github/frontend/js/components/import-from-github-menu.tsx'
+      ),
+    ],
+    importProjectFromGitLabModalWrapper: [
+      Path.resolve(
+        __dirname,
+        '../modules/git-sync/gitlab/frontend/js/components/import-from-gitlab-modal-wrapper.tsx'
+      ),
+    ],
+    importProjectFromGitLabMenu: [
+      Path.resolve(
+        __dirname,
+        '../modules/git-sync/gitlab/frontend/js/components/import-from-gitlab-menu.tsx'
+      ),
+    ],
+    importProjectFromGiteaModalWrapper: [
+      Path.resolve(
+        __dirname,
+        '../modules/git-sync/gitea/frontend/js/components/import-from-gitea-modal-wrapper.tsx'
+      ),
+    ],
+    importProjectFromGiteaMenu: [
+      Path.resolve(
+        __dirname,
+        '../modules/git-sync/gitea/frontend/js/components/import-from-gitea-menu.tsx'
+      ),
+    ],
+    importProjectFromNextcloudModalWrapper: [
+      Path.resolve(
+        __dirname,
+        '../modules/nextcloud-sync/frontend/js/components/import-from-nextcloud-modal-wrapper.tsx'
+      ),
+    ],
+    importProjectFromNextcloudMenu: [
+      Path.resolve(
+        __dirname,
+        '../modules/nextcloud-sync/frontend/js/components/import-from-nextcloud-menu.tsx'
       ),
     ],
     editorLeftMenuSync: [],
@@ -1126,7 +1191,12 @@ module.exports = {
     domainVerificationToken: [],
     v1ImportDataScreen: [],
     snapshotUtils: [],
-    visualEditorProviders: [],
+    visualEditorProviders: [
+      Path.resolve(
+        __dirname,
+        '../modules/bib-editor/frontend/js/bib-editor-visual-provider.ts'
+      ),
+    ],
     usGovBanner: [],
     rollingBuildsUpdatedAlert: [],
     offlineModeToolbarButtons: [],
@@ -1134,7 +1204,7 @@ module.exports = {
     autoCompleteExtensions: [
       Path.resolve(
         __dirname,
-        '../modules/reference-picker/frontend/extensions/reference-picker-keybinding.ts'
+        '../modules/reference-picker/frontend/js/extensions/reference-picker-keybinding.ts'
       ),
     ],
     sectionTitleGenerators: [],
@@ -1169,7 +1239,19 @@ module.exports = {
     integrationPanelComponents: [
       Path.resolve(
         __dirname,
-        '../modules/github-sync/frontend/js/components/github-integration-card.tsx'
+        '../modules/git-sync/github/frontend/js/components/github-integration-card.tsx'
+      ),
+      Path.resolve(
+        __dirname,
+        '../modules/git-sync/gitlab/frontend/js/components/gitlab-integration-card.tsx'
+      ),
+      Path.resolve(
+        __dirname,
+        '../modules/git-sync/gitea/frontend/js/components/gitea-integration-card.tsx'
+      ),
+      Path.resolve(
+        __dirname,
+        '../modules/nextcloud-sync/frontend/js/components/nextcloud-integration-card.tsx'
       ),
       Path.resolve(
         __dirname,
@@ -1192,10 +1274,15 @@ module.exports = {
     referenceIndices: [
       Path.resolve(
         __dirname,
-        '../modules/reference-picker/frontend/reference-index/advanced-reference-index.ts'
+        '../modules/reference-picker/frontend/js/reference-index/advanced-reference-index.ts'
       ),
     ],
-    railEntries: [],
+    railEntries: [
+      Path.resolve(
+        __dirname,
+        '../modules/project-inspection/frontend/js/project-inspection-rail-entry.tsx'
+      ),
+    ],
     railPopovers: [],
     railActions: [],
     railModals: [],
@@ -1215,10 +1302,17 @@ module.exports = {
     'authentication/oidc',
     'admin-tools', // import after authentication
     'registration-page', // import after authentication
+    'instance-stats',
     'template-gallery',
     'git-bridge',
-    'github-sync',
+    'token-api',
+    'git-sync/github',
+    'git-sync/gitlab',
+    'git-sync/gitea',
+    'nextcloud-sync',
     'zotero',
+    'project-inspection',
+    'bib-editor',
     'wakatime',
   ],
   viewIncludes: {},

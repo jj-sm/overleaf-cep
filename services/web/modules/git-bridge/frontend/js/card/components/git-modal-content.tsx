@@ -37,8 +37,8 @@ export default function GitModalContent({
               {gitCloneCommand}
             </code>
           </span>
-          <CopyToClipboard 
-            content={gitCloneCommand} 
+          <CopyToClipboard
+            content={gitCloneCommand}
             tooltipId="git-copy-clone-project-command-tooltip"
           />
         </div>
