@@ -18,7 +18,9 @@ describe('UserActivateRouter', function () {
     }))
     vi.doMock(
       '../../../../../app/src/Features/Authentication/AuthenticationController.mjs',
-      () => ({ default: authenticationController })
+      () => ({
+        default: authenticationController,
+      })
     )
   })
 
