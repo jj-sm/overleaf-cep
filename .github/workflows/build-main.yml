@@ -39,11 +39,30 @@ jobs:
       - name: Setup Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: Wait for base image
+        env:
+          BASE_IMAGE: ghcr.io/${{ github.repository_owner }}/overleaf-base:${{ inputs.base_tag }}
+        run: |
+          for attempt in {1..30}; do
+            if docker buildx imagetools inspect "$BASE_IMAGE" >/dev/null 2>&1; then
+              echo "Base image $BASE_IMAGE is available."
+              exit 0
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              echo "Base image $BASE_IMAGE was not available after 5 minutes." >&2
+              exit 1
+            fi
+            sleep 10
+          done
+
       - name: Build and push main image
+        env:
+          BASE_IMAGE: ghcr.io/${{ github.repository_owner }}/overleaf-base:${{ inputs.base_tag }}
+          IMAGE_TAG: ${{ env.IMAGE }}:${{ inputs.tag }}
         run: |
           docker buildx build \
             --platform linux/arm64 \
             --file server-ce/Dockerfile \
-            --build-arg OVERLEAF_BASE_TAG=ghcr.io/${{ github.repository_owner }}/overleaf-base:${{ inputs.base_tag }} \
-            --tag ${{ env.IMAGE }}:${{ inputs.tag }} \
+            --build-arg "OVERLEAF_BASE_TAG=$BASE_IMAGE" \
+            --tag "$IMAGE_TAG" \
             --push .
